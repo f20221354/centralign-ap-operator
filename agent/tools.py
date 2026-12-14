@@ -207,11 +207,16 @@ class LoginFailed(Exception):
 class Browser:
     def __init__(self, shots_dir, headless=True):
         self.pw = sync_playwright().start()
-        self.page = self.pw.chromium.launch(headless=headless, args=LAUNCH_ARGS).new_page()
+        record = os.environ.get("RECORD_DIR")  # demo videos: record the agent's own browser, slowed so typing is visible
+        browser = self.pw.chromium.launch(headless=headless, args=LAUNCH_ARGS, slow_mo=250 if record else 0)
+        self.ctx = browser.new_context(**({"record_video_dir": record, "viewport": {"width": 1280, "height": 720},
+                                           "record_video_size": {"width": 1280, "height": 720}} if record else {}))
+        self.page = self.ctx.new_page()
         self.page.set_default_timeout(45000)  # slow hosts (a 0.1-CPU free tier) need more than 15 s per step
         self.dir, self.n = shots_dir, 0
 
     def close(self):
+        self.ctx.close()  # flushes the video file when recording
         self.pw.stop()
 
     def shot(self, name):
