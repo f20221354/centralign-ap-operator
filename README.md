@@ -188,3 +188,7 @@ request to the Render URL.
   ERP and the folders, which are the source of truth anyway.
 - Free-tier LLM limits are small (a full run uses roughly 80K tokens), so the provider chain matters.
 - No desktop-app control yet; files plus a browser cover this workflow.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): free for personal, research, educational and other noncommercial use. Commercial use needs a separate license from the author.
