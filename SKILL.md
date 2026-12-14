@@ -131,6 +131,6 @@ sandbox or staging copy.
 ## Testing
 
 ```bash
-.venv/bin/python -m unittest -v tests.test_core   # 14 tests, no model or network needed
+.venv/bin/python -m unittest -v tests.test_core   # 19 tests, no model or network needed
 .venv/bin/python evals/run.py                     # benchmark across failure modes -> evals/results.md
 ```

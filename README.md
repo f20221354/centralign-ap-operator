@@ -55,7 +55,7 @@ than the one the agent wrote through.
 | `agent/store.py` | Append-only event log, human requests, bounded lesson memory (sqlite + JSON) |
 | `agent/console.py` | Operator Console: start a run, live trace, Approve / Reject, answers, report |
 | `evals/run.py` | Benchmark across failure modes → writes `evals/results.md` |
-| `tests/test_core.py` | 14 tests: idempotency under concurrency, policy, verifier, provider failover (no model or network needed) |
+| `tests/test_core.py` | 19 tests: idempotency under concurrency, policy, verifier, provider failover (no model or network needed) |
 | `demo/` | The public showcase: a static, installable web app with a replay of a recorded run |
 | `brain/` | Engineering source of truth: rules, architecture, data model, security, decisions, plan |
 
@@ -93,7 +93,7 @@ Every provider speaks the OpenAI chat protocol, so one code path serves all of t
 | Daily quota, outage, request too large | switch to the next provider; the failed one sits out for 60 s |
 | Switch happens | logged as `PROVIDER_IN_USE` in the trace |
 
-OpenAI is paid (default `gpt-4.1-mini`, a few cents per full run) and the most reliable; the rest have free tiers. Free keys: Groq at console.groq.com, Gemini at aistudio.google.com, Mistral at console.mistral.ai (needs phone verification), OpenRouter at openrouter.ai (`:free` models, small daily limit). Local fallback: `ollama pull qwen2.5:7b`.
+OpenAI is paid (default `gpt-4.1-mini`, a few cents per full run) and the most reliable; the rest have free tiers. Free keys: Groq at console.groq.com, Gemini at aistudio.google.com, Mistral at console.mistral.ai (needs phone verification), OpenRouter at openrouter.ai (`:free` models, small daily limit; default `nvidia/nemotron-3-ultra-550b-a55b:free`, and since the free list changes, check openrouter.ai/models?q=free and set `OPENROUTER_MODEL` if it stops working). Local fallback: `ollama pull qwen2.5:7b`.
 Defaults: `openai/gpt-oss-120b` (Groq), `gemini-2.5-flash`, `qwen2.5:7b`; override with `GROQ_MODEL`,
 `GEMINI_MODEL`, `OLLAMA_MODEL`. Quote results together with the model that produced them: small local
 models make noticeably more mistakes, and the policy gate and verifier are what stop those becoming bad

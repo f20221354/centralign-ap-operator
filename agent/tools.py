@@ -23,7 +23,9 @@ PROVIDERS = {
                "gemini-2.5-flash"),
     "mistral": ("https://api.mistral.ai/v1", "MISTRAL_API_KEY", "MISTRAL_MODEL", "mistral-small-latest"),
     "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY", "OPENROUTER_MODEL",
-                   "openai/gpt-oss-120b:free"),
+                   "nvidia/nemotron-3-ultra-550b-a55b:free"),
+    # OpenRouter's free list changes often; if this one stops being free, pick another ":free" model with tool
+    # calling at openrouter.ai/models?q=free and set OPENROUTER_MODEL.
     "ollama": (os.environ.get("OLLAMA_URL", "http://localhost:11434/v1"), None, "OLLAMA_MODEL", "qwen2.5:7b"),
 }
 CHAIN = [n.strip() for n in os.environ.get("LLM_CHAIN", "openai,groq,gemini,mistral,openrouter,ollama").split(",")]
