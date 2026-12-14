@@ -2,6 +2,8 @@
 FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt .
+# libatomic1: Playwright's bundled Node needs it and python:3.12-slim leaves it out
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir -r requirements.txt && playwright install --with-deps chromium
 COPY agent agent
 COPY company company
